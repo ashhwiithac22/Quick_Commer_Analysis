@@ -1,0 +1,29 @@
+Loading D:\PROJECTS\Quick_commerce_analysis\EQREV_ML_Round_Dataset.csv...
+
+Dataset Shape: (56376, 36)
+
+--- 1. NULL VALUE ANALYSIS ---
+Found 2 columns with null values.
+- rating_stars: 0.68% null (386 rows)
+- benchmark_selling_price: 0.47% null (264 rows)
+
+--- 2. DUPLICATE ROW ANALYSIS ---
+Total duplicate rows: 0
+
+--- 3. LOGICAL CONSISTENCY CHECKS ---
+- Inconsistent DOH vs Stock/DRR (diff > 2): 31975 rows
+- Inconsistent PO Units: 0 rows
+- Inconsistent PO counts: 0 rows
+- Inconsistent Darkstore counts: 0 rows
+
+Categorical columns consistency:
+- city_name has 49 unique values.
+- product_name has 35 unique values.
+- category has 2 unique values.
+  Values: ['Baby Care', 'Cleaning Essentials']
+- sub_category has 27 unique values.
+- product_type has 26 unique values.
+- rating_stars has 21 unique values.
+
+--- 4. COLUMN VERIFICATION ---
+Columns: ['date', 'city_name', 'product_name', 'category', 'sub_category', 'internal_product_id', 'product_packsize', 'product_type', 'maximum_retail_price', 'discounted_selling_price', 'benchmark_selling_price', 'total_stock', 'fullsize_darkstores', 'cutsize_darkstores', 'OOS_darkstores', 'inactive_darkstores', 'total_darkstores', 'total_orders', 'total_final_revenue', 'units_sold_l30d_drr', 'total_revenue_l30d_drr', 'stock_at_darkstores', 'stock_at_warehouses', 'stock_open_for_ro', 'total_pos', 'open_pos', 'expired_pos', 'fulfilled_pos', 'po_units_requested', 'po_units_fulfilled', 'po_units_expired', 'po_units_open', 'average_po_duration', 'average_lead_time', 'doh', 'rating_stars']

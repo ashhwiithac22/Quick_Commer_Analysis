@@ -1,0 +1,48 @@
+=== TASK 2 METRICS ===
+Total test rows processed: 11,312
+Rows with actions flagged: 8,413 (74.4%)
+Rows with no action needed: 2,899 (25.6%)
+
+=== ACTION BREAKDOWN ===
+STOCKOUT_RISK: 4,272 rows (37.8%)
+OVERSTOCK: 1,116 rows (9.9%)
+ZERO_SALES: 964 rows (8.5%)
+PRICE_OPPORTUNITY: 772 rows (6.8%)
+PRICE_ALERT: 761 rows (6.7%)
+REPLENISHMENT_FAILURE: 349 rows (3.1%)
+RATING_ISSUE: 178 rows (1.6%)
+STOCK_RECOVERY: 1 rows (0.0%)
+
+=== PRIORITY BREAKDOWN ===
+High: 4,621 rows (40.9%)
+Medium: 2,055 rows (18.2%)
+Low: 1,737 rows (15.4%)
+
+=== RULES AND THRESHOLDS ===
+1. STOCKOUT_RISK: DOH < lead_time OR Stock=0 with DRR>0
+   - Why: If stock runs out before next delivery, we lose sales immediately (High Priority).
+   - Threshold: DOH < average_lead_time
+
+2. OVERSTOCK: DOH > 30 days
+   - Why: Holding more than a month of inventory ties up capital unnecessarily
+   - Threshold: 30 days (Standard bounds for high-velocity quick commerce warehouses).
+
+3. PRICE_ALERT / PRICE_OPPORTUNITY: Price > 110% or < 90% vs benchmark
+   - Why: Pricing higher than benchmarks loses carts; under-pricing gives away margin.
+   - Threshold: 10% bounds selected because minor variations are ignored, but significant offsets require check.
+
+4. RATING_ISSUE: < 3.5 stars or Missing
+   - Why: In darkstores, reputation heavily impacts conversion at display. Low ratings need investigation.
+   - Threshold: 3.5 is the generic 'below-average' line for most e-commerce platforms.
+
+5. ZERO_SALES: 0 DRR but stock > 0
+   - Why: Wasted real estate in cutsize darkstores for products moving 0 units over 30 days.
+   - Threshold: Daily Run Rate == 0
+
+6. REPLENISHMENT_FAILURE: Expired orders rate > 20%
+   - Why: Brand managers need to resolve delays upstream immediately context switching.
+   - Threshold: 20% indicates significant supply chain bottlenecks, beyond ordinary spillage.
+
+7. STOCK_RECOVERY: prev_stock == 0 array, current stock > 0
+   - Why: Brand managers should resume promotions or confirm app availability reflects warehouse.
+   - Threshold: 0->Positive exact transition.

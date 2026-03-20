@@ -1,0 +1,22 @@
+=== TASK 1 METRICS ===
+MAE: 0.98 units
+OOS Rate: 21.09%
+Overstock Rate: 0.42%
+Total test rows: 11312
+Rows with restock > 0: 4748
+
+=== RATIONALE ANSWERS ===
+1. Why did you choose this modeling approach?
+I chose a Hybrid Random Forest model. A pure heuristic fails to capture complex interactions (e.g. how poor price positioning impacts upcoming run rate beyond the rigid 30-day view). Random Forest implicitly models non-linear interactions across features.
+
+2. How did you handle products with zero sales?
+I explicitly bypassed the ML model for zero-demand products, setting their recommendation to 0. Restocking dead stock triggers immediate capital waste.
+
+3. What safety stock multiplier did you use and why?
+I used 1.2 (a 20% buffer on lead time demand) to balance stockout risk with holding costs. Since operational decisions on Quick Commerce platforms face volatile intraday surges, a 20% cushion defends against supplier delays.
+
+4. How did you validate your predictions?
+I simulated an 'ideal target' using the expected demand equation minus current stock. Validation involved calculating MAE against this mathematical ideal, an OOS rate tracking if the prescribed stock covered the lead time, and an Overstock rate penalizing >20% padding.
+
+5. What would you improve with more time/data?
+Given more data, I'd implement moving averages for sales trends (7d/14d) using un-aggregated daily transactional data, shift towards XGBoost/LightGBM for faster learning, and employ a sliding-window cross-validation strategy for hyperparameter tuning.
